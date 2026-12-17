@@ -17,6 +17,8 @@ if(g){
   g.innerHTML=items.map(w=>tile(w)).join('');
   document.querySelector('.cnt').textContent=S.works.length+' PROJECTS';
   const hv=document.getElementById('hv');if(innerWidth<800)hv.src='vid/hero_mobile.mp4';
+  document.getElementById('sg').innerHTML=S.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span><i>${s[2]}</i></div>`).join('');
+  document.getElementById('phia1').textContent=S.phia[0];document.getElementById('phia2').textContent=S.phia[1];
   document.getElementById('about').textContent=S.bio;
   document.getElementById('exp').innerHTML=S.experience.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span><span>${r[3]}</span></div>`).join('');
   document.getElementById('craft').innerHTML=S.craft.map(c=>`<span>${c}</span>`).join('');

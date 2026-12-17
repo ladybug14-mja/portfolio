@@ -14,6 +14,15 @@ window.SITE = {
     ["2022 — 2024", "Content Marketing & Social Media", "Workweek", "Newsletter and social growth."],
     ["2019 — 2023", "Editor in Chief", "Variant Magazine", "Ohio University's student magazine."]
   ],
+  stats: [
+    ["2M+","Phia shoppers","phia.com"],
+    ["10,000","Brand partners","Phia, 2026"],
+    ["$43.5M","Raised, backed by Kleiner Perkins, Notable and Khosla","Phia FAQ"],
+    ["TIME","Best Invention, Phia","Phia press release"],
+    ["900K+","Burnouts followers","LinkedIn"],
+    ["700M+","Burnouts views","LinkedIn"]
+  ],
+  phia: ["Head of Marketing at Phia, the AI shopping agent that compares prices across 220,000+ sites and indexes 350M+ products.","I lead brand, social, paid growth, creative and the editorial section, where I write shoppable stories for the Phia.com audience."],
   craft: ["Podcast production", "Social strategy", "Editorial", "Paid social", "Creative direction", "Brand partnerships"],
   education: "Ohio University · BS Journalism & Marketing · Summa Cum Laude, 2023",
   works: [
