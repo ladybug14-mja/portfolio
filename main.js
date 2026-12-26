@@ -66,3 +66,5 @@
   }
   if(reduce){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
 })();
+
+;(function(){document.querySelectorAll("a.mail[data-u]").forEach(function(a){var e=a.dataset.u+String.fromCharCode(64)+a.dataset.d;a.href="mai"+"lto:"+e;a.textContent=e;});})();
