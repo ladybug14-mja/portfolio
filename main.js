@@ -17,8 +17,8 @@
     ["alex","Alex Cooper","Call Her Daddy and a $100M+ media company","oq7-p1NjMQE","453K"],
     ["bryan","Bryan Johnson","The billionaire trying to be the healthiest human alive","TvhJn_U4WR8","416K"]
   ];
-  document.getElementById('eps').innerHTML=eps.map(function(e){
-    return '<li><a href="https://www.youtube.com/watch?v='+e[3]+'" target="_blank" rel="noopener"><img src="img/'+e[0]+'.jpg" alt="" loading="lazy"><span><span class="ep-guest">'+e[1]+'</span><span class="ep-t">'+e[2]+'</span></span><span class="ep-v">'+e[4]+' views</span></a></li>';
+  document.getElementById('eps').innerHTML=eps.map(function(e,i){
+    return '<li><a href="https://www.youtube.com/watch?v='+e[3]+'" target="_blank" rel="noopener"><span class="ep-n">0'+(i+1)+'</span><img src="img/'+e[0]+'.jpg" alt="" loading="lazy"><span><span class="ep-guest">'+e[1]+'</span><span class="ep-t">'+e[2]+'</span></span><span class="ep-v">'+e[4]+' views</span></a></li>';
   }).join('');
 
   // Hero intro
@@ -36,8 +36,8 @@
     var r=credits.getBoundingClientRect(),vh=window.innerHeight;
     var total=credits.offsetHeight-vh;
     var p=Math.min(1,Math.max(0,-r.top/total));
-    var dist=roll.offsetHeight-vh*0.55; // end with the producer credit centered
-    roll.style.transform='translate3d(0,'+(vh*0.75-p*(dist+vh*0.2))+'px,0)';
+    var start=vh*0.42,end=vh*0.62-roll.offsetHeight; // finish with the producer credit in view
+    roll.style.transform='translate3d(0,'+(start+p*(end-start))+'px,0)';
   }
   var ticking=false;
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){navState();rollState();ticking=false})}}
@@ -46,7 +46,7 @@
   navState();rollState();
 
   // Reveal on scroll
-  var rv=document.querySelectorAll('.sheet-roles p,.sheet-nums p,.origin-head,.kid,.origin-copy,.case-top,.case-grid>*,.bts figure,.phone,.ep-list li,.cover,.mast-body,.contact-copy');
+  var rv=document.querySelectorAll('.statement,.nums div,.case-head,.case-body>*,.duo figure,.tile,.ep-list li,.cover,.about-img,.about-body,.contact>*');
   if('IntersectionObserver' in window && !reduce){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     rv.forEach(function(el){el.classList.add('rv');io.observe(el)});
