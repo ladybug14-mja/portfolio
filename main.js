@@ -1,43 +1,68 @@
-const S=window.SITE;
-const thumb=w=>w.img||null;
-const tile=(w,extra='')=>{
-  const t=thumb(w);
-  const style=t?`background-image:url(${t})`:`background:${w.bg};color:${w.fg}`;
-  return `<a class="tile ${w.yt?'yt':''} ${extra}" style="${style}" data-yt="${w.yt||''}" href="${w.url||'https://youtu.be/'+w.yt}" ${w.yt?'':'target="_blank" rel="noopener"'}><span class="tt">${w.t}</span><span class="pl">▶</span><span class="nm">${w.t}</span></a>`};
-// modal
-const modal=document.getElementById('modal');
-function openYT(id){modal.innerHTML=`<span class="x">CLOSE ✕</span><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;modal.classList.add('on')}
-if(modal){modal.onclick=e=>{if(e.target===modal||e.target.className==='x'){modal.classList.remove('on');modal.innerHTML=''}};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('on');modal.innerHTML=''}});
-document.addEventListener('click',e=>{const a=e.target.closest('a.tile[data-yt]');if(a&&a.dataset.yt){e.preventDefault();openYT(a.dataset.yt)}})}
-// home
-const g=document.getElementById('grid3d');
-if(g){
-  const pool=S.works.filter(w=>w.yt);const items=[];while(items.length<18){items.push(pool[items.length%pool.length])}
-  g.innerHTML=items.map(w=>tile(w)).join('');
-  document.querySelector('.cnt').textContent=S.works.length+' PROJECTS';
-  const hv=document.getElementById('hv');if(innerWidth<800)hv.src='vid/hero_mobile.mp4';
-  document.getElementById('sg').innerHTML=S.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span><i>${s[2]}</i></div>`).join('');
-  document.getElementById('phia1').textContent=S.phia[0];document.getElementById('phia2').textContent=S.phia[1];
-  document.getElementById('about').textContent=S.bio;
-  document.getElementById('exp').innerHTML=S.experience.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span><span>${r[3]}</span></div>`).join('');
-  document.getElementById('craft').innerHTML=S.craft.map(c=>`<span>${c}</span>`).join('');
-  document.getElementById('edu').textContent=S.education;
-  const m=document.getElementById('mail');m.href='mailto:'+S.email;m.textContent=S.email;
-  document.getElementById('ig').href=S.instagram;document.getElementById('li').href=S.linkedin;
-  // scroll drift on the grid
-  const st=document.querySelector('.grid3d');addEventListener('scroll',()=>{const y=scrollY-innerHeight;st.style.transform=`rotateX(52deg) rotateZ(-28deg) translateY(${-6+Math.max(-20,Math.min(20,y/60))}%)`},{passive:true});
-}
-// works page
-const L=document.getElementById('list');
-if(L){
-  const cats=['All',...new Set(S.works.map(w=>w.c))];
-  const f=document.getElementById('filters');
-  const render=c=>{L.innerHTML=S.works.filter(w=>c==='All'||w.c===c).map(w=>`<div class="card">${tile(w)}<div class="meta"><b>${w.t}</b><span>${w.d}</span></div></div>`).join('');f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===c))};
-  f.innerHTML=cats.map(c=>`<button>${c}</button>`).join('');
-  f.onclick=e=>{if(e.target.tagName==='BUTTON')render(e.target.textContent)};
-  render('All');document.getElementById('count').textContent=S.works.length+' PROJECTS';
-}
-// preloader
-const pre=document.getElementById('pre');
-if(pre){const n=pre.querySelector('.n');let v=0;const t=setInterval(()=>{v+=Math.ceil(Math.random()*7);if(v>=100){v=100;clearInterval(t);setTimeout(()=>pre.classList.add('done'),250)}n.textContent=String(v).padStart(2,'0')},60)}
+(function(){
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Guests named in Burnouts episode titles (source: channel analytics sheet + @theburnouts)
+  var guests=["Kris Jenner","Paris Hilton","Alex Cooper","Karlie Kloss","Tommy Hilfiger","Barbara Corcoran","Bobbi Brown","Rachel Zoe","Sara Blakely","Eileen Gu","Bryan Johnson","Gary Vee","Chelsea Handler","Rainn Wilson","Kara Swisher","Lilly Singh","Anine Bing","Chriselle Lim","Ava Max","Michael Rubin","Luis von Ahn","Sophia Amoruso","Rebecca Minkoff","Codie Sanchez","Sahil Bloom","Haley Baylee","Grace Beverley","Emily Oberg","Alli Webb","Harry Stebbings","Alyson Stoner","Simon Squibb","Danielle Guizio","Toni Breidinger","Chloe Shih","Iván Pol"];
+  var ul=document.getElementById('names');
+  ul.innerHTML=guests.map(function(g){return '<li>'+g+'</li>'}).join('');
+
+  // Most watched long-form episodes (YouTube views, Aug 2026 analytics sheet)
+  var eps=[
+    ["kris","Kris Jenner","From flight attendant to billionaire","eSGd9ZR6CQ0","1.21M"],
+    ["eileen","Eileen Gu","Confidence, identity and growing up biracial","5sPAyKrk0-s","1.05M"],
+    ["bobbi","Bobbi Brown","The makeup mistakes to stop making","jGxiJAsyp2w","558K"],
+    ["barbara","Barbara Corcoran","Why she doesn't believe in saving money","8GWTRXggJQ0","511K"],
+    ["alex","Alex Cooper","Call Her Daddy and a $100M+ media company","oq7-p1NjMQE","453K"],
+    ["bryan","Bryan Johnson","The billionaire trying to be the healthiest human alive","TvhJn_U4WR8","416K"]
+  ];
+  document.getElementById('eps').innerHTML=eps.map(function(e){
+    return '<li><a href="https://www.youtube.com/watch?v='+e[3]+'" target="_blank" rel="noopener"><img src="img/'+e[0]+'.jpg" alt="" loading="lazy"><span><span class="ep-guest">'+e[1]+'</span><span class="ep-t">'+e[2]+'</span></span><span class="ep-v">'+e[4]+' views</span></a></li>';
+  }).join('');
+
+  // Hero intro
+  requestAnimationFrame(function(){setTimeout(function(){doc.classList.add('loaded')},60)});
+
+  // Nav turns solid after the hero
+  var nav=document.getElementById('nav'),hero=document.querySelector('.hero');
+  function navState(){nav.classList.toggle('solid',window.scrollY>hero.offsetHeight-70)}
+
+  // Credits roll tied to scroll
+  var credits=document.getElementById('guests'),roll=document.getElementById('roll');
+  if(reduce){doc.classList.add('no-roll')}
+  function rollState(){
+    if(reduce)return;
+    var r=credits.getBoundingClientRect(),vh=window.innerHeight;
+    var total=credits.offsetHeight-vh;
+    var p=Math.min(1,Math.max(0,-r.top/total));
+    var dist=roll.offsetHeight-vh*0.55; // end with the producer credit centered
+    roll.style.transform='translate3d(0,'+(vh*0.75-p*(dist+vh*0.2))+'px,0)';
+  }
+  var ticking=false;
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){navState();rollState();ticking=false})}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  navState();rollState();
+
+  // Reveal on scroll
+  var rv=document.querySelectorAll('.sheet-roles p,.sheet-nums p,.origin-head,.kid,.origin-copy,.case-top,.case-grid>*,.bts figure,.phone,.ep-list li,.cover,.mast-body,.contact-copy');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){el.classList.add('rv');io.observe(el)});
+  }
+
+  // Phone videos play only while on screen
+  var vids=document.querySelectorAll('video[data-src]');
+  if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){
+        if(!v.src){v.src=v.dataset.src}
+        if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      }else{v.pause()}
+    })},{threshold:.35});
+    vids.forEach(function(v){vo.observe(v)});
+  }
+  if(reduce){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+})();
